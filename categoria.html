@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Per categoria</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Per categoria</h1>
+
+    <div id="configurazione">
+
+        <h2>Quante categorie vuoi usare?</h2>
+
+        <select id="numeroCategorie" onchange="creaCategorie()">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+        </select>
+
+
+        <div id="categorie"></div>
+
+
+        <button onclick="iniziaPartita()">
+            Inizia
+        </button>
+
+    </div>
+
+
+    <div id="gioco" style="display:none;">
+
+        <h2 id="parola"></h2>
+
+        <button onclick="nuovaParola()">
+            Nuova parola
+        </button>
+
+
+        <button onclick="mostraSpiegazione()">
+            Vedi spiegazione
+        </button>
+
+
+        <div id="spiegazione" style="display:none;">
+
+            <p id="testoSpiegazione"></p>
+
+            <button onclick="modificaSpiegazione()">
+                Modifica spiegazione
+            </button>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<script src="js/categoria.js"></script>
+
+</body>
+</html>

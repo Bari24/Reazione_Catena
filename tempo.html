@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Intesa Vincente - A tempo</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- Avviso raddoppio -->
+    <h3 id="raddoppioStato"></h3>
+
+
+
+    <!-- Timer -->
+    <h2 id="timer">
+        01:00
+    </h2>
+
+
+
+    <!-- Punteggio -->
+    <h2 id="punteggio">
+        Punti: 0
+    </h2>
+
+
+
+    <!-- Stato -->
+    <h3 id="stato"></h3>
+
+
+
+    <!-- Parola -->
+    <h1 id="parola">
+        -
+    </h1>
+
+
+
+
+    <!-- Play pausa -->
+    <button onclick="playPause()">
+        ▶ / ⏸
+    </button>
+
+
+
+
+
+    <!-- Risposte -->
+
+    <div>
+
+        <button
+                class="valutazione"
+                onclick="risposta(true)">
+
+            +1
+
+        </button>
+
+
+        <button
+                class="valutazione"
+                onclick="risposta(false)">
+
+            -1
+
+        </button>
+
+
+    </div>
+
+
+
+
+
+    <!-- Spiegazione -->
+
+    <button
+            class="valutazione"
+            onclick="mostraSpiegazione()">
+
+        Vedi spiegazione
+
+    </button>
+
+
+
+    <hr>
+
+
+
+    <div id="spiegazione" style="display:none">
+
+
+        <h3>Spiegazione</h3>
+
+
+        <textarea
+                id="testoSpiegazione"
+                rows="4">
+        </textarea>
+
+
+
+        <br>
+
+
+        <button onclick="salvaSpiegazione()">
+
+            Salva spiegazione
+
+        </button>
+
+
+
+    </div>
+
+
+
+
+    <hr>
+
+
+
+    <!-- Raddoppio -->
+
+    <button
+            class="valutazione"
+            onclick="attivaRaddoppio()">
+
+        Raddoppio
+
+    </button>
+
+
+
+</div>
+
+
+
+
+
+<script src="js/database.js"></script>
+
+<script src="js/tempo.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,26 @@
+[
+  {
+    "parola": "ELEFANTE",
+    "categoria": "Animali",
+    "spiegazione": "Grande mammifero con la proboscide.",
+    "raddoppio": false
+  },
+  {
+    "parola": "CANE",
+    "categoria": "Animali",
+    "spiegazione": "Animale domestico molto comune.",
+    "raddoppio": false
+  },
+  {
+    "parola": "CALCIO",
+    "categoria": "Sport",
+    "spiegazione": "Sport giocato con un pallone e due porte.",
+    "raddoppio": false
+  },
+  {
+    "parola": "OLIMPIADI",
+    "categoria": "Sport",
+    "spiegazione": "Manifestazione sportiva internazionale.",
+    "raddoppio": true
+  }
+]

@@ -81,3 +81,57 @@ hr {
     height: 30px;
 
 }
+
+.salvato {
+
+    background-color: #8cff8c;
+
+}
+
+.homeButton {
+
+    position: fixed;
+
+    top: 15px;
+
+    left: 15px;
+
+
+    width: 45px;
+
+    height: 45px;
+
+
+    border-radius: 50%;
+
+
+    border: none;
+
+
+    background-color: #777;
+
+
+    color: white;
+
+
+    font-size: 25px;
+
+
+    cursor: pointer;
+
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+
+}
+
+
+.homeButton:hover {
+
+    background-color: #555;
+
+}

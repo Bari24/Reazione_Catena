@@ -1,43 +1,134 @@
+// ==============================
+// VARIABILI
+// ==============================
+
 let parolaAttuale = null;
-let ultimaParola = "";
 
 let tempo = 60;
+
 let timer = null;
 
 let inCorso = false;
-let primaPartenza = true;
 
 let punteggio = 0;
 
+
+// gestione raddoppio
+
 let raddoppioAttivo = false;
+
 let parolaRaddoppio = false;
 
 
-// =====================
+// gestione parole
+
+let listaParole = [];
+
+let indiceParola = 0;
+
+let ultimeParole = [];
+
+
+// ==============================
+// AVVIO DATABASE
+// ==============================
+
+function inizializzaGioco(){
+
+
+    if(typeof parole !== "undefined"){
+
+
+        listaParole = [...parole];
+
+
+        preparaLista();
+
+
+        console.log(
+            "Parole caricate:",
+            listaParole
+        );
+
+
+    }else{
+
+
+        console.error(
+            "Database non trovato"
+        );
+
+
+    }
+
+
+}
+
+
+
+
+
+
+
+
+// ==============================
+// PREPARA LISTA PAROLE
+// ==============================
+
+function preparaLista(){
+
+
+    listaParole.sort(()=>Math.random()-0.5);
+
+
+    indiceParola = 0;
+
+
+}
+
+
+
+
+
+// ==============================
 // PLAY / PAUSA
-// =====================
+// ==============================
 
 function playPause(){
 
-    if(parole.length === 0){
 
-        alert("Database non ancora caricato");
+    if(listaParole.length === 0){
+
+
+        alert(
+            "Database non ancora caricato"
+        );
+
+
         return;
 
+
     }
+
 
 
     if(inCorso){
 
+
         pausa();
+
 
     }else{
 
+
         avvia();
+
 
     }
 
+
 }
+
 
 
 
@@ -48,19 +139,11 @@ function avvia(){
     inCorso = true;
 
 
-    bloccaTasti(true);
+    bloccaDuranteGioco(true);
 
 
 
-    // prima parola oppure raddoppio richiesto
-
-    if(primaPartenza || raddoppioAttivo){
-
-        nuovaParola();
-
-        primaPartenza = false;
-
-    }
+    nuovaParola();
 
 
 
@@ -68,6 +151,7 @@ function avvia(){
 
 
         tempo--;
+
 
         aggiornaTimer();
 
@@ -78,12 +162,15 @@ function avvia(){
 
             clearInterval(timer);
 
+
             timer = null;
+
 
             inCorso = false;
 
 
-            bloccaTasti(false);
+            bloccaDuranteGioco(false);
+
 
 
             document.getElementById("stato").textContent =
@@ -96,8 +183,8 @@ function avvia(){
     },1000);
 
 
-}
 
+}
 
 
 
@@ -115,7 +202,9 @@ function pausa(){
     inCorso = false;
 
 
-    bloccaTasti(false);
+
+    bloccaDuranteGioco(false);
+
 
 
     document.getElementById("stato").textContent =
@@ -128,11 +217,37 @@ function pausa(){
 
 
 
+// ==============================
+// TIMER
+// ==============================
+
+function aggiornaTimer(){
 
 
-// =====================
+    let minuti =
+    Math.floor(tempo / 60);
+
+
+
+    let secondi =
+    tempo % 60;
+
+
+
+    document.getElementById("timer").textContent =
+
+    "0" + minuti + ":" +
+
+    (secondi < 10 ? "0" : "") +
+
+    secondi;
+
+
+}
+
+// ==============================
 // ESTRAZIONE PAROLA
-// =====================
+// ==============================
 
 function nuovaParola(){
 
@@ -141,29 +256,28 @@ function nuovaParola(){
 
 
 
-    parolaRaddoppio = false;
-
-
+    // se è stato attivato il raddoppio
 
     if(raddoppioAttivo){
 
 
-        disponibili = parole.filter(p =>
+        disponibili = listaParole.filter(p =>
 
-            String(p.raddoppio).trim().toUpperCase() === "SI"
+            String(p.raddoppio)
+            .trim()
+            .toUpperCase() === "SI"
 
         );
-
-
-        parolaRaddoppio = true;
 
 
     }else{
 
 
-        disponibili = parole.filter(p =>
+        disponibili = listaParole.filter(p =>
 
-            String(p.raddoppio).trim().toUpperCase() !== "SI"
+            String(p.raddoppio)
+            .trim()
+            .toUpperCase() !== "SI"
 
         );
 
@@ -174,16 +288,27 @@ function nuovaParola(){
 
     if(disponibili.length === 0){
 
-        alert("Nessuna parola disponibile");
+
+        alert(
+            "Nessuna parola disponibile"
+        );
+
+
+        raddoppioAttivo = false;
+
 
         return;
+
 
     }
 
 
 
-    let scelta;
 
+
+    // evita ripetizione immediata
+
+    let scelta;
 
 
     do{
@@ -203,50 +328,102 @@ function nuovaParola(){
 
     while(
 
-        scelta.parola === ultimaParola && disponibili.length > 1
+        ultimeParole.includes(scelta.id)
+
+        && disponibili.length > 1
 
     );
+
+
 
 
 
     parolaAttuale = scelta;
 
 
-    ultimaParola = scelta.parola;
+
+    ultimeParole.push(
+
+        parolaAttuale.id
+
+    );
 
 
 
-    document.getElementById("parola").textContent =
+    // mantiene memoria ultime 5
+
+    if(ultimeParole.length > 5){
+
+
+        ultimeParole.shift();
+
+
+    }
+
+
+
+
+
+    // controllo raddoppio reale
+
+    if(
+
+        String(parolaAttuale.raddoppio)
+        .trim()
+        .toUpperCase()
+        === "SI"
+
+    ){
+
+
+        parolaRaddoppio = true;
+
+
+        document.getElementById("raddoppioStato")
+        .textContent =
+        "RADDOPPIO";
+
+
+    }else{
+
+
+        parolaRaddoppio = false;
+
+
+        document.getElementById("raddoppioStato")
+        .textContent =
+        "";
+
+
+    }
+
+
+
+
+
+    document.getElementById("parola")
+    .textContent =
     parolaAttuale.parola;
 
 
 
-    document.getElementById("spiegazione").style.display =
+    document.getElementById("spiegazione")
+    .style.display =
     "none";
 
 
-    document.getElementById("testoSpiegazione").value =
+
+    document.getElementById("testoSpiegazione")
+    .value =
     "";
-
-
-
-    if(parolaRaddoppio){
-
-        document.getElementById("raddoppioStato").textContent =
-        "RADDOPPIO";
-
-    }else{
-
-        document.getElementById("raddoppioStato").textContent =
-        "";
-
-    }
 
 
 
     aggiornaBottoni();
 
 
+
+    // il raddoppio vale solo una volta
 
     raddoppioAttivo = false;
 
@@ -259,11 +436,13 @@ function nuovaParola(){
 
 
 
-// =====================
-// RISPOSTA
-// =====================
+
+// ==============================
+// RISPOSTA GIUSTA / SBAGLIATA
+// ==============================
 
 function risposta(giusta){
+
 
 
     if(!parolaAttuale){
@@ -274,15 +453,30 @@ function risposta(giusta){
 
 
 
-    let punti = parolaRaddoppio ? 2 : 1;
+
+    let punti = 1;
+
+
+
+    if(parolaRaddoppio){
+
+
+        punti = 2;
+
+
+    }
+
 
 
 
     if(!giusta){
 
+
         punti = -punti;
 
+
     }
+
 
 
 
@@ -290,8 +484,13 @@ function risposta(giusta){
 
 
 
-    document.getElementById("punteggio").textContent =
+
+    document.getElementById("punteggio")
+    .textContent =
     "Punti: " + punteggio;
+
+
+
 
 
 
@@ -299,16 +498,28 @@ function risposta(giusta){
 
 
 
-    document.getElementById("raddoppioStato").textContent =
+
+    document.getElementById("raddoppioStato")
+    .textContent =
     "";
 
 
 
-    // se sto giocando cambia parola
+
+
+    aggiornaBottoni();
+
+
+
+
+
+    // cambia parola solo se il gioco è attivo
 
     if(inCorso){
 
+
         nuovaParola();
+
 
     }
 
@@ -321,18 +532,22 @@ function risposta(giusta){
 
 
 
-// =====================
-// RADDOPPIO
-// =====================
+// ==============================
+// ATTIVA RADDOPPIO
+// ==============================
 
 function attivaRaddoppio(){
 
 
     if(inCorso){
 
+
         return;
 
+
     }
+
+
 
 
 
@@ -340,7 +555,8 @@ function attivaRaddoppio(){
 
 
 
-    document.getElementById("raddoppioStato").textContent =
+    document.getElementById("raddoppioStato")
+    .textContent =
     "RADDOPPIO ATTIVO";
 
 
@@ -352,14 +568,17 @@ function attivaRaddoppio(){
 
 
 
-// =====================
-// BOTTONI
-// =====================
+
+// ==============================
+// TESTO PULSANTI
+// ==============================
 
 function aggiornaBottoni(){
 
 
+
     let bottoni =
+
     document.querySelectorAll(".valutazione");
 
 
@@ -367,18 +586,28 @@ function aggiornaBottoni(){
     if(bottoni.length >= 2){
 
 
+
         if(parolaRaddoppio){
 
 
-            bottoni[0].textContent = "+2";
-            bottoni[1].textContent = "-2";
+            bottoni[0].textContent =
+            "+2";
+
+
+            bottoni[1].textContent =
+            "-2";
+
 
 
         }else{
 
 
-            bottoni[0].textContent = "+1";
-            bottoni[1].textContent = "-1";
+            bottoni[0].textContent =
+            "+1";
+
+
+            bottoni[1].textContent =
+            "-1";
 
 
         }
@@ -387,13 +616,14 @@ function aggiornaBottoni(){
     }
 
 
+
 }
 
+// ==============================
+// BLOCCO PULSANTI DURANTE GIOCO
+// ==============================
 
-
-
-
-function bloccaTasti(stato){
+function bloccaDuranteGioco(blocco){
 
 
     document.querySelectorAll(".valutazione")
@@ -401,7 +631,7 @@ function bloccaTasti(stato){
     .forEach(tasto=>{
 
 
-        tasto.disabled = stato;
+        tasto.disabled = blocco;
 
 
     });
@@ -415,27 +645,35 @@ function bloccaTasti(stato){
 
 
 
+// ==============================
+// MOSTRA SPIEGAZIONE
+// ==============================
 
-// =====================
-// TIMER
-// =====================
-
-function aggiornaTimer(){
-
-
-    let minuti = Math.floor(tempo / 60);
-
-    let secondi = tempo % 60;
+function mostraSpiegazione(){
 
 
+    if(!parolaAttuale){
 
-    document.getElementById("timer").textContent =
 
-    "0" + minuti + ":" +
+        return;
 
-    (secondi < 10 ? "0" : "") +
 
-    secondi;
+    }
+
+
+
+
+    document.getElementById("spiegazione")
+    .style.display =
+    "block";
+
+
+
+
+    document.getElementById("testoSpiegazione")
+    .value =
+    parolaAttuale.spiegazione || "";
+
 
 
 }
@@ -447,11 +685,11 @@ function aggiornaTimer(){
 
 
 
-// =====================
-// SPIEGAZIONE
-// =====================
+// ==============================
+// SALVA SPIEGAZIONE
+// ==============================
 
-function mostraSpiegazione(){
+function salvaSpiegazione(){
 
 
     if(!parolaAttuale){
@@ -462,13 +700,55 @@ function mostraSpiegazione(){
 
 
 
-    document.getElementById("spiegazione").style.display =
-    "block";
+    let nuovaSpiegazione =
+
+    document.getElementById("testoSpiegazione").value;
 
 
 
-    document.getElementById("testoSpiegazione").value =
-    parolaAttuale.spiegazione;
+    fetch(URL_DATABASE, {
+
+        method: "POST",
+
+        mode: "no-cors",
+
+        headers: {
+
+            "Content-Type": "application/json"
+
+        },
+
+        body: JSON.stringify({
+
+            id: parolaAttuale.id,
+
+            spiegazione: nuovaSpiegazione
+
+        })
+
+    })
+
+
+    .then(()=>{
+
+
+        parolaAttuale.spiegazione =
+        nuovaSpiegazione;
+
+
+        document.body.classList.add("salvato");
+
+
+        setTimeout(()=>{
+
+
+            document.body.classList.remove("salvato");
+
+
+        },3000);
+
+
+    })
 
 
 }
@@ -479,56 +759,61 @@ function mostraSpiegazione(){
 
 
 
-// =====================
-// SALVA SPIEGAZIONE
-// =====================
 
-function salvaSpiegazione(){
+// ==============================
+// RESET PARTITA
+// ==============================
 
-
-    let nuova =
-
-    document.getElementById("testoSpiegazione").value;
+function resetPartita(){
 
 
 
-    fetch(URL_DATABASE,{
-
-        method:"POST",
-
-        body:JSON.stringify({
-
-            id: parolaAttuale.id,
-
-            spiegazione: nuova
-
-        })
-
-    })
+    clearInterval(timer);
 
 
-    .then(r=>r.text())
+
+    tempo = 60;
 
 
-    .then(()=>{
+    punteggio = 0;
 
 
-        parolaAttuale.spiegazione = nuova;
+    inCorso = false;
 
 
-        alert("Spiegazione salvata");
+    parolaAttuale = null;
 
 
-    })
+    ultimeParole = [];
 
 
-    .catch(()=>{
+
+    document.getElementById("timer")
+    .textContent =
+    "01:00";
 
 
-        alert("Errore salvataggio");
+
+    document.getElementById("punteggio")
+    .textContent =
+    "Punti: 0";
 
 
-    });
+
+    document.getElementById("parola")
+    .textContent =
+    "-";
+
+
+
+    document.getElementById("raddoppioStato")
+    .textContent =
+    "";
+
+
+
+    bloccaDuranteGioco(false);
+
 
 
 }

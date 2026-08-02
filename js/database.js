@@ -16,13 +16,24 @@ function caricaDatabase(){
 
         console.log("Database caricato:", parole);
 
+
+        if(typeof inizializzaGioco === "function"){
+
+            inizializzaGioco();
+
+        }
+
+
         return parole;
 
     })
 
     .catch(error => {
 
-        console.error("Errore caricamento database:", error);
+        console.error(
+            "Errore caricamento database:",
+            error
+        );
 
     });
 

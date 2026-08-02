@@ -140,44 +140,89 @@ function mostraSpiegazione(){
 
     document.getElementById("spiegazione").style.display = "block";
 
-    document.getElementById("testoSpiegazione").textContent =
-    parolaAttuale.spiegazione;
+    document.getElementById("testoSpiegazione").value =
+    parolaAttuale.spiegazione || "";
 
 
 }
 
 function modificaSpiegazione(){
 
-    let nuova = prompt(
-        "Nuova spiegazione:",
-        parolaAttuale.spiegazione
-    );
+
+    let nuova =
+
+    document.getElementById("testoSpiegazione")
+    .value;
 
 
-    if(nuova){
 
-        fetch(URL_DATABASE, {
+    fetch(URL_DATABASE, {
 
-            method: "POST",
 
-            body: JSON.stringify({
+        method:"POST",
 
-                id: parolaAttuale.id,
-                spiegazione: nuova
 
-            })
+        mode:"no-cors",
+
+
+        headers:{
+
+
+            "Content-Type":"application/json"
+
+
+        },
+
+
+        body:JSON.stringify({
+
+
+            id: parolaAttuale.id,
+
+
+            spiegazione: nuova
+
 
         })
-        .then(() => {
 
-            parolaAttuale.spiegazione = nuova;
 
-            document.getElementById("testoSpiegazione").textContent = nuova;
+    })
 
-            alert("Spiegazione salvata!");
 
-        });
+    .then(()=>{
 
-    }
+
+        parolaAttuale.spiegazione = nuova;
+
+
+
+        document.body.classList.add("salvato");
+
+
+
+        setTimeout(()=>{
+
+
+            document.body.classList.remove("salvato");
+
+
+        },3000);
+
+
+
+    })
+
+
+    .catch(error=>{
+
+
+        console.error(error);
+
+
+        alert("Errore salvataggio");
+
+
+    });
+
 
 }

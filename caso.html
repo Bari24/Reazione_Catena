@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Intesa Vincente - A caso</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<script src="js/menu.js"></script>
+
+<body>
+
+
+<div class="container">
+
+
+    <h3 id="raddoppioStato"></h3>
+
+
+
+    <h1 id="parola">
+        -
+    </h1>
+
+
+
+    <button onclick="nuovaParola()">
+
+        Nuova parola
+
+    </button>
+
+
+
+    <br><br>
+
+
+
+    <button onclick="mostraSpiegazione()">
+
+        Vedi spiegazione
+
+    </button>
+
+
+
+    <hr>
+
+
+
+    <div id="spiegazione" style="display:none">
+
+
+        <h3>Spiegazione</h3>
+
+
+        <textarea id="testoSpiegazione" rows="4"></textarea>
+
+
+
+        <br>
+
+
+        <button onclick="salvaSpiegazione()">
+
+            Salva spiegazione
+
+        </button>
+
+
+    </div>
+
+
+
+    <hr>
+
+
+
+    <button onclick="attivaRaddoppio()">
+
+        Raddoppio
+
+    </button>
+
+
+</div>
+
+
+
+<script src="js/database.js"></script>
+<script src="js/caso.js"></script>
+
+
+</body>
+
+</html>

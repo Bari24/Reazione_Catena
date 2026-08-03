@@ -1,75 +1,177 @@
 <!DOCTYPE html>
-<html lang="it">
+<html>lang="it">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Per categoria</title>
 
     <link rel="stylesheet" href="css/style.css">
+
 </head>
 
-<script src="js/menu.js"></script>
 
 <body>
 
+
 <div class="container">
+
 
     <h1>Per categoria</h1>
 
+
+
+    <!-- CONFIGURAZIONE -->
+
     <div id="configurazione">
+
 
         <h2>Quante categorie vuoi usare?</h2>
 
+
         <select id="numeroCategorie" onchange="creaCategorie()">
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
         </select>
+
 
 
         <div id="categorie"></div>
 
 
+
         <button onclick="iniziaPartita()">
+
             Inizia
+
         </button>
+
 
     </div>
 
 
+
+
+
+
+
+
+    <!-- GIOCO -->
+
     <div id="gioco" style="display:none;">
 
-        <h2 id="parola"></h2>
+
+
+        <!-- Stato raddoppio -->
+
+        <h3 id="raddoppioStato"></h3>
+
+
+
+
+
+        <!-- Parola -->
+
+        <h1 id="parola">
+
+            -
+
+        </h1>
+
+
+
+
+
+
+        <!-- Nuova parola -->
 
         <button onclick="nuovaParola()">
+
             Nuova parola
+
         </button>
 
+
+
+
+
+
+        <!-- Raddoppio -->
+
+        <button onclick="attivaRaddoppio()">
+
+            Raddoppio
+
+        </button>
+
+
+
+
+
+
+
+
+        <!-- Spiegazione -->
 
         <button onclick="mostraSpiegazione()">
+
             Vedi spiegazione
+
         </button>
+
+
+
+
 
 
         <div id="spiegazione" style="display:none;">
 
-            <p id="testoSpiegazione"></p>
+
+
+            <h3>Spiegazione</h3>
+
+
+
+            <textarea
+                    id="testoSpiegazione"
+                    rows="4">
+            </textarea>
+
+
+
+
 
             <button onclick="modificaSpiegazione()">
-                Modifica spiegazione
+
+                Salva spiegazione
+
             </button>
+
+
 
         </div>
 
+
+
     </div>
+
+
 
 
 </div>
 
 
+
+
+
+<script src="js/database.js"></script>
+
 <script src="js/categoria.js"></script>
 
+<script src="js/menu.js"></script>
+
+
+
 </body>
+
 </html>

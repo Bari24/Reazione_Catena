@@ -1,12 +1,9 @@
-const URL_DATABASE = ID_FOGLIO;
-
-
 let parole = [];
 
 
 function caricaDatabase(){
 
-    return fetch(URL_DATABASE)
+    return fetch(ID_FOGLIO)
 
     .then(response => response.json())
 

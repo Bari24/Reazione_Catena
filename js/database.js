@@ -1,4 +1,4 @@
-const URL_DATABASE = "ID_FOGLIO";
+const URL_DATABASE = ID_FOGLIO;
 
 
 let parole = [];

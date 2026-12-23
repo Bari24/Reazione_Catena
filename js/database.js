@@ -1,4 +1,4 @@
-const URL_DATABASE = "https://script.google.com/macros/s/AKfycbwpRK2AIwnKMXNU17JWdHHQesWAJXU1sfaoQ5G-8-bKp82V96aYs0O-EXRfn9WQITc/exec";
+const URL_DATABASE = "";
 
 
 let parole = [];
